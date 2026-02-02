@@ -62,6 +62,19 @@ const codeEditor = ref();
 //   }
 // );
 
+//监听实例，用于切换编程语言
+watch(
+  () => props.language,
+  () => {
+    if (codeEditor.value) {
+      monaco.editor.setModelLanguage(
+        toRaw(codeEditor.value).getModel(),
+        props.language
+      );
+    }
+  }
+);
+
 onMounted(() => {
   if (!codeEditorRef.value) {
     return;
